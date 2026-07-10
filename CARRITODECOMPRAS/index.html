@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Ventas con Registro</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+
+<body>
+
+<header class="header">
+
+    <div class="top-header">
+
+        <div class="logo">
+            <h1>Tech<span>Store</span></h1>
+        </div>
+
+        <div class="search">
+            <input
+                type="text"
+                id="buscar"
+                placeholder="Buscar productos..."
+            >
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="icons">
+
+    <a href="#" id="btnLogin" onclick="abrirLogin()">
+        <i class="fa-regular fa-user"></i>
+    </a>
+
+    <a href="#" id="btnCerrar" onclick="cerrarSesion()" style="display:none;">
+        <i class="fa-solid fa-right-from-bracket"></i>
+    </a>
+
+    <a href="#" id="carrito-btn" onclick="toggleCarrito()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="contador">0</span>
+    </a>
+
+    <a href="#" id="historial-btn" onclick="toggleHistorial()">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+    </a>
+
+</div>
+
+    </div> 
+
+    <nav class="menu">
+
+        <a href="#contenedor-productos">Productos</a>
+        
+    
+    </nav>
+
+</header>
+
+<section class="hero">
+ <img src="img/laptop-gamer.png" alt="Laptop">
+</section>
+
+
+
+<section class="categorias">
+
+    <div class="categoria-card" onclick="filtrarCategoria('gaming')">
+        <i class="fa-solid fa-gamepad"></i>
+        <span>Gaming</span>
+    </div>
+
+    <div class="categoria-card" onclick="filtrarCategoria('laptops')">
+        <i class="fa-solid fa-laptop"></i>
+        <span>Laptops</span>
+    </div>
+
+    <div class="categoria-card" onclick="filtrarCategoria('accesorios')">
+        <i class="fa-solid fa-keyboard"></i>
+        <span>Accesorios</span>
+    </div>
+
+    <div class="categoria-card" onclick="filtrarCategoria('monitores')">
+        <i class="fa-solid fa-desktop"></i>
+        <span>Monitores</span>
+    </div>
+
+    <div class="categoria-card" onclick="filtrarCategoria('audio')">
+        <i class="fa-solid fa-headphones"></i>
+        <span>Audio</span>
+    </div>
+
+    <div class="categoria-card" onclick="mostrarProductos(productos)">
+        <i class="fa-solid fa-border-all"></i>
+        <span>Todos</span>
+    </div>
+
+</section>
+
+
+
+<section class="titulo-seccion">
+    <span>NUESTROS PRODUCTOS</span>
+    <h2>Productos Destacados</h2>
+    <p>
+        Explora nuestra selección de equipos y accesorios tecnológicos con la mejor calidad y garantía.
+    </p>
+</section>
+
+<section class="productos" id="contenedor-productos"></section>
+
+<section class="promo-banner">
+    <img src="img/banner-promo.png" alt="Promoción">
+</section>
+
+<section class="carrito" id="panel-carrito">
+  <h2>CARRITO DE COMPRAS</h2>
+  <h3>Datos del Cliente</h3>
+  <input type="text" id="nombreCliente" placeholder="Nombre completo" readonly>
+  <input type="text" id="dniCliente" placeholder="DNI">
+  <input type="text" id="telefonoCliente" placeholder="Teléfono">
+  <input type="text" id="direccionCliente" placeholder="Dirección">
+  <input type="email" id="correoCliente" placeholder="Correo" readonly>
+
+  <select id="metodoPago">
+    
+      <option value="">Método de Pago</option>
+      <option>Efectivo</option>
+      <option>Yape</option>
+      <option>Plin</option>
+      <option>Tarjeta</option>
+  </select>
+<div id="qrYape" style="display:none; margin-top:10px;">
+    <img src="img/yape.jpg" width="250" height="200" alt="yape">
+</div>
+
+  <br><br>
+  <div id="lista-carrito"></div>
+
+  <div class="total">
+    TOTAL: S/<span id="total">0</span>
+  </div>
+
+  <button class="confirmar" onclick="confirmarCompra()">
+    Confirmar Compra
+  </button>
+</section>
+
+<section class="historial-panel" id="panel-historial">
+    <h2>Historial</h2>
+    <div id="listaHistorial"></div>
+</section>
+
+<div id="overlay" onclick="cerrarPaneles()"></div>
+
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="cerrar" onclick="cerrarModal()">X</span>
+    <img id="modal-img">
+    <h2 id="modal-nombre"></h2>
+    <p id="modal-desc"></p>
+    <h3 id="modal-precio"></h3>
+  </div>
+</div>
+
+<div class="modal" id="modalLogin">
+  <div class="login-content" id="vista-login">
+    <span class="cerrar" onclick="cerrarModalLogin()">X</span>
+    <h2>🔐 Iniciar Sesión</h2>
+    <input type="email" id="loginCorreo" placeholder="Correo electrónico">
+    <input type="password" id="loginPassword" placeholder="Contraseña">
+    <button onclick="iniciarSesion()">Ingresar</button>
+    <p class="cambio-vista">¿No tienes cuenta? <span onclick="cambiarVista('registro')">Regístrate aquí</span></p>
+  </div>
+
+  <div class="login-content" id="vista-registro" style="display: none;">
+    <span class="cerrar" onclick="cerrarModalLogin()">X</span>
+    <h2>📝 Registro de Usuario</h2>
+    <input type="text" id="regNombre" placeholder="Nombre Completo">
+    <input type="email" id="regCorreo" placeholder="Correo electrónico">
+    <input type="password" id="regPassword" placeholder="Crea una Contraseña">
+    <button onclick="registrarUsuario()">Guardar Registro</button>
+    <p class="cambio-vista">¿Ya tienes cuenta? <span onclick="cambiarVista('login')">Inicia sesión</span></p>
+  </div>
+</div>
+
+<div id="mensaje">Producto agregado correctamente</div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h2>Tech<span>Store</span></h2>
+            <p>
+                Tu tienda de tecnología para gamers y profesionales.
+                Calidad, garantía y los mejores precios.
+            </p>
+            <div class="redes">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h3>Productos</h3>
+            <a href="#">Gaming</a>
+            <a href="#">Laptops</a>
+            <a href="#">Monitores</a>
+            <a href="#">Audio</a>
+            <a href="#">Accesorios</a>
+        </div>
+        <div class="footer-col">
+            <h3>Ayuda</h3>
+            <a href="#">Nosotros</a>
+            <a href="#">Garantía</a>
+            <a href="#">Contacto</a>
+            <a href="#">Términos</a>
+            <a href="#">Privacidad</a>
+        </div>
+        <div class="footer-col">
+            <h3>Métodos de Pago</h3>
+            <div class="pagos">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <i class="fa-solid fa-money-bill-wave"></i>
+                <i class="fa-solid fa-qrcode"></i>
+                <i class="fa-brands fa-yape"></i>
+            </div>
+        </div>
+    </div>
+    <div class="footer-copy">
+        © 2026 TechStore | Proyecto desarrollado con HTML, CSS y JavaScript.
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
